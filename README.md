@@ -16,4 +16,4 @@
 - Netlify
 
 ## Live Demo
-[Portfolio Website]([(https://gleaming-crisp-1b11fb.netlify.app/))
+https://gleaming-crisp-1b11fb.netlify.app/

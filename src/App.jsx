@@ -11,6 +11,7 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
+import Assistant from './components/Assistant';
 import { BackToTop, ChapterRail } from './components/MotionPrimitives';
 
 export default function App() {
@@ -76,6 +77,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <Assistant />
         <BackToTop />
         <CommandPalette
           open={paletteOpen}

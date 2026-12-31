@@ -10,9 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "openai": "^6.37.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "framer-motion": "^15.0.4",
+    "lucide-react": "^1.98.0",
     "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react-dom": "^19.2.5",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,10 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>prashanth-portfolio</title>
+    <meta name="description" content="Prashanth BKM — Full-Stack & AI Engineer specializing in Java, Spring Boot, React.js, FastAPI, PostgreSQL (pgvector), and production RAG systems." />
+    <meta property="og:title" content="Prashanth BKM — Full-Stack & AI Engineer" />
+    <meta property="og:description" content="Building scalable, data-driven web applications and grounded AI systems. Explore experience, case studies, and live demos." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#080808" />
+    <title>Prashanth BKM — Full-Stack &amp; AI Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('pbkm-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

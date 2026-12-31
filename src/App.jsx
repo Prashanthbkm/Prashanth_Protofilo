@@ -1,5 +1,7 @@
-import React, { useEffect } from 'react';
-import Navigation from './components/Navigation';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Scene3D from './components/Scene3D';
+import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
@@ -8,60 +10,81 @@ import Skills from './components/Skills';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Cursor from './components/Cursor';
-import ParticleBackground from './components/ParticleBackground';
-import Chatbot from './components/Chatbot';
-import './App.css';
+import CommandPalette from './components/CommandPalette';
+import { BackToTop, ChapterRail } from './components/MotionPrimitives';
 
-function App() {
+export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('pbkm-theme') || 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [externalProject, setExternalProject] = useState(null);
+
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    try {
+      localStorage.setItem('pbkm-theme', theme);
+    } catch {}
+  }, [theme]);
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', (e) => {
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    return () => observer.disconnect();
+        setPaletteOpen((v) => !v);
+      } else if (e.key === 'Escape') {
+        setPaletteOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+
   return (
-    <div className="app">
-      <Cursor />
-      <ParticleBackground />
-      <Navigation />
-      <main>
-        <Hero />
-        <div className="divider"></div>
-        <About />
-        <div className="divider"></div>
-        <Experience />
-        <div className="divider"></div>
-        <Projects />
-        <div className="divider"></div>
-        <Skills />
-        <div className="divider"></div>
-        <Education />
-        <div className="divider"></div>
-        <Contact />
-      </main>
-      <Footer />
-      <Chatbot /> 
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen text-[var(--text)] relative">
+        <Scene3D theme={theme} />
+        <Navbar
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenPalette={() => setPaletteOpen(true)}
+        />
+        <ChapterRail />
+        <main className="relative z-10">
+          <Hero />
+          <About />
+          <Experience />
+          <Projects
+            externalProject={externalProject}
+            onClearExternalProject={() => setExternalProject(null)}
+          />
+          <Skills />
+          <Education />
+          <Contact />
+        </main>
+        <Footer />
+        <BackToTop />
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onSelectProject={(proj) => setExternalProject(proj)}
+        />
+      </div>
+    </MotionConfig>
   );
 }
-
-export default App;

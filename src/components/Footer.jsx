@@ -1,27 +1,14 @@
-import React from 'react';
+import { PROFILE } from '../data/portfolio';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer style={{
-      borderTop: '1px solid var(--border)',
-      padding: '32px 60px',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      fontSize: '.72rem',
-      color: 'var(--muted)'
-    }}>
-      <div style={{
-        fontFamily: "'Syne', sans-serif",
-        fontWeight: 800,
-        background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent'
-      }}>PRASHANTH BKM</div>
-      <div>Java & Full-Stack Developer · Open to SDE Roles</div>
-      <div>Built with ❤️ from Bangalore</div>
+    <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--bg)]/60 backdrop-blur-md py-8">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted)]">
+        <p className="font-medium text-[var(--text-secondary)]">
+          © {new Date().getFullYear()} {PROFILE.name}
+        </p>
+        <p>{PROFILE.location}</p>
+      </div>
     </footer>
   );
-};
-
-export default Footer;
+}

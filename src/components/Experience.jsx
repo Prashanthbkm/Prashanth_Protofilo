@@ -1,74 +1,85 @@
-import React from 'react';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { CinemaReveal, Tilt3DCard } from './MotionPrimitives';
+import { EXPERIENCE } from '../data/portfolio';
 
-const Experience = () => {
+export default function Experience() {
+  const listRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ['start 82%', 'end 58%'],
+  });
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section id="experience">
-      <div className="section-label">Work History</div>
-      <h2 className="section-title reveal">Experience</h2>
-      <div className="exp-card reveal" style={{
-        background: 'var(--card)',
-        border: '1px solid var(--border)',
-        borderRadius: '12px',
-        padding: '44px 48px',
-        position: 'relative',
-        overflow: 'hidden',
-        transition: 'border-color .3s, transform .3s'
-      }}>
-        <div style={{
-          position: 'absolute',
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: '3px',
-          background: 'linear-gradient(180deg, var(--accent), var(--accent2))'
-        }}></div>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          marginBottom: '24px',
-          flexWrap: 'wrap',
-          gap: '12px'
-        }}>
-          <div>
-            <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>Full-Stack Developer Intern</div>
-            <div style={{ fontSize: '.8rem', color: 'var(--accent)', letterSpacing: '.08em' }}>Amossis Consultancy Services Pvt Ltd · Bangalore</div>
+    <section id="experience" className="py-24 sm:py-28 border-b border-[var(--border)]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+          <CinemaReveal className="md:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+              02 · Experience
+            </p>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[var(--text)]">
+              Work History
+            </h2>
+            <p className="mt-3 text-xs leading-relaxed text-[var(--muted)] max-w-[240px]">
+              Delivering high-volume web analytics and AI-enabled Android software in production teams.
+            </p>
+          </CinemaReveal>
+
+          <div ref={listRef} className="md:col-span-8 relative pl-6 space-y-6">
+            {/* Scroll-linked champagne timeline rail */}
+            <div className="absolute left-[7px] top-3 bottom-3 w-[1.5px] bg-[var(--border)]">
+              <motion.div
+                style={{ scaleY: lineScale }}
+                className="w-full h-full bg-[var(--accent)] origin-top"
+              />
+            </div>
+
+            {EXPERIENCE.map((exp, idx) => (
+              <CinemaReveal key={exp.id} delay={idx * 0.08} className="relative">
+                <span className="absolute -left-[22px] top-7 w-3 h-3 rounded-full bg-[var(--bg)] border-2 border-[var(--accent)]" />
+
+                <Tilt3DCard maxTilt={4} className="rounded-xl p-6 sm:p-7">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
+                    <div>
+                      <h3 className="text-lg font-bold tracking-[-0.015em] text-[var(--text)]">
+                        {exp.role}
+                      </h3>
+                      <p className="text-sm font-medium text-[var(--accent)] mt-0.5">
+                        {exp.company} · {exp.location}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--muted)] shrink-0 mt-0.5">
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2.5 text-sm leading-[1.72] text-[var(--text-secondary)]">
+                    {exp.bullets.map((b, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="mt-2.5 w-1 h-1 rounded-full bg-[var(--accent)] shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap gap-1.5">
+                    {exp.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 rounded-md text-[11px] font-mono text-[var(--muted)] border border-[var(--border)] bg-[var(--bg)]/50"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </Tilt3DCard>
+              </CinemaReveal>
+            ))}
           </div>
-          <div style={{
-            fontSize: '.7rem',
-            color: 'var(--muted)',
-            background: 'rgba(255,255,255,.05)',
-            padding: '6px 14px',
-            borderRadius: '20px',
-            border: '1px solid var(--border)',
-            whiteSpace: 'nowrap'
-          }}>Feb 2026 – May 2026</div>
         </div>
-        <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <li style={{ fontSize: '.83rem', lineHeight: '1.8', color: 'var(--muted)', paddingLeft: '20px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, color: 'var(--accent)', fontSize: '.7rem', top: '3px' }}>▸</span>
-            Independently built and deployed a full-stack analytics dashboard (<strong style={{ color: 'var(--accent3)' }}>Spring Boot + React + PostgreSQL</strong>) processing <strong style={{ color: 'var(--accent3)' }}>6.2M+ records</strong> with real-time filtering and KPI visualisation.
-          </li>
-          <li style={{ fontSize: '.83rem', lineHeight: '1.8', color: 'var(--muted)', paddingLeft: '20px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, color: 'var(--accent)', fontSize: '.7rem', top: '3px' }}>▸</span>
-            Optimized performance using <strong style={{ color: 'var(--accent3)' }}>server-side pagination</strong> (25–1000 records/page) and native SQL queries, mitigating a 60s data-loading bottleneck — achieving a <strong style={{ color: 'var(--accent3)' }}>95% reduction</strong> in initial response time.
-          </li>
-          <li style={{ fontSize: '.83rem', lineHeight: '1.8', color: 'var(--muted)', paddingLeft: '20px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, color: 'var(--accent)', fontSize: '.7rem', top: '3px' }}>▸</span>
-            Integrated <strong style={{ color: 'var(--accent3)' }}>Google Gemini AI</strong> for natural-language KPI querying, enabling non-technical users to extract insights conversationally.
-          </li>
-          <li style={{ fontSize: '.83rem', lineHeight: '1.8', color: 'var(--muted)', paddingLeft: '20px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, color: 'var(--accent)', fontSize: '.7rem', top: '3px' }}>▸</span>
-            Contributed a production feature to an ongoing client project; participated in <strong style={{ color: 'var(--accent3)' }}>agile sprints</strong>, code reviews, and Postman-based API testing.
-          </li>
-          <li style={{ fontSize: '.83rem', lineHeight: '1.8', color: 'var(--muted)', paddingLeft: '20px', position: 'relative' }}>
-            <span style={{ position: 'absolute', left: 0, color: 'var(--accent)', fontSize: '.7rem', top: '3px' }}>▸</span>
-            Managed end-to-end deployment pipeline using <strong style={{ color: 'var(--accent3)' }}>Docker, Render, and Vercel</strong>; delivered Java Collections Framework training to a junior trainee.
-          </li>
-        </ul>
       </div>
     </section>
   );
-};
-
-export default Experience;
+}

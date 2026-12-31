@@ -1,96 +1,97 @@
-import React from 'react';
+import { ArrowUpRight, Layers, Server, Smartphone } from 'lucide-react';
+import { CinemaReveal, Tilt3DCard } from './MotionPrimitives';
+import { PROFILE } from '../data/portfolio';
 
-const About = () => {
+const FOCUS_AREAS = [
+  {
+    icon: Server,
+    title: 'Backend Engineering',
+    desc: 'Java, Spring Boot, RESTful APIs, native SQL query tuning, server-side pagination, JWT and OAuth2.',
+  },
+  {
+    icon: Layers,
+    title: 'Applied AI & RAG',
+    desc: 'Decoupled FastAPI services, PDFBox/Tesseract OCR, FastEmbed, pgvector retrieval, and rule-based guardrails.',
+  },
+  {
+    icon: Smartphone,
+    title: 'Frontend & Mobile',
+    desc: 'Refined React.js, Next.js, and TypeScript interfaces alongside Kotlin & Jetpack Compose Android apps.',
+  },
+];
+
+export default function About() {
   return (
-    <section id="about">
-      <div className="section-label">Who I Am</div>
-      <h2 className="section-title reveal">About Me</h2>
-      <div className="about-grid" style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1.2fr',
-        gap: '80px',
-        alignItems: 'center'
-      }}>
-        <div className="about-card reveal" style={{
-          background: 'var(--card)',
-          border: '1px solid var(--border)',
-          borderRadius: '12px',
-          padding: '48px',
-          position: 'relative',
-          overflow: 'hidden'
-        }}>
-          <div style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '3px',
-            background: 'linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3))'
-          }}></div>
-          <div style={{
-            width: '100px',
-            height: '100px',
-            borderRadius: '50%',
-            background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: '24px'
-          }}>
-            <div style={{
-              width: '92px',
-              height: '92px',
-              borderRadius: '50%',
-              background: 'var(--bg)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontFamily: "'Syne', sans-serif",
-              fontSize: '2rem',
-              fontWeight: 800,
-              color: 'var(--accent)'
-            }}>PB</div>
-          </div>
-          <div style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.4rem', fontWeight: 800, marginBottom: '4px' }}>Prashanth BKM</div>
-          <div style={{ fontSize: '.75rem', color: 'var(--accent)', marginBottom: '20px' }}>Java & Full-Stack Developer</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ fontSize: '.78rem', color: 'var(--muted)', display: 'flex', gap: '10px', alignItems: 'center' }}><span style={{ color: 'var(--accent)' }}>📍</span> Bangalore, Karnataka</div>
-            <div style={{ fontSize: '.78rem', color: 'var(--muted)', display: 'flex', gap: '10px', alignItems: 'center' }}><span style={{ color: 'var(--accent)' }}>📞</span> +91-8123885939</div>
-            <div style={{ fontSize: '.78rem', color: 'var(--muted)', display: 'flex', gap: '10px', alignItems: 'center' }}><span style={{ color: 'var(--accent)' }}>✉️</span> prashanthbkm72@gmail.com</div>
-            <div style={{ fontSize: '.78rem', color: 'var(--muted)', display: 'flex', gap: '10px', alignItems: 'center' }}><span style={{ color: 'var(--accent)' }}>🎓</span> B.E. CSE — CGPA 8.0 · MVJ College of Engineering</div>
-          </div>
-          <div style={{ marginTop: '24px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-            <a href="https://www.linkedin.com/in/prashanth-b-k-m-914773211/" target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '8px 14px', fontSize: '.68rem' }}>LinkedIn</a>
-            <a href="https://github.com/Prashanthbkm" target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '8px 14px', fontSize: '.68rem' }}>GitHub</a>
-            <a href="https://leetcode.com/u/prashanthbkm72/" target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '8px 14px', fontSize: '.68rem' }}>LeetCode</a>
-          </div>
-        </div>
-        <div className="about-text reveal">
-          <p style={{ fontSize: '.88rem', lineHeight: '2', color: 'var(--muted)', marginBottom: '16px' }}>
-            I'm a <span style={{ color: 'var(--accent)' }}>Java & Full-Stack Developer</span> with 3+ months of internship experience building and deploying production-grade applications using <span style={{ color: 'var(--accent)' }}>Spring Boot</span> and <span style={{ color: 'var(--accent)' }}>React.js</span>.
-          </p>
-          <p style={{ fontSize: '.88rem', lineHeight: '2', color: 'var(--muted)', marginBottom: '16px' }}>
-            At Amossis, I independently resolved a critical production bottleneck — a <span style={{ color: 'var(--accent)' }}>60-second data load</span> that I reduced by <span style={{ color: 'var(--accent)' }}>95%</span> through server-side pagination and SQL query optimisation on 6.2M+ records. I believe great engineering means shipping reliable, performant systems.
-          </p>
-          <p style={{ fontSize: '.88rem', lineHeight: '2', color: 'var(--muted)', marginBottom: '16px' }}>
-            I love integrating <span style={{ color: 'var(--accent)' }}>AI capabilities</span> into real products — from Google Gemini conversational KPI dashboards to OpenAI-powered travel recommendations. I also have hands-on experience with <span style={{ color: 'var(--accent)' }}>NLP / deep learning</span> (TensorFlow, Keras).
-          </p>
-          <div style={{
-            background: 'rgba(0,212,255,.05)',
-            border: '1px solid rgba(0,212,255,.15)',
-            borderRadius: '8px',
-            padding: '20px 24px',
-            marginTop: '24px',
-            fontSize: '.8rem',
-            lineHeight: '1.7',
-            color: 'var(--muted)'
-          }}>
-            <strong style={{ color: 'var(--accent3)' }}>🎯 Actively seeking</strong> full-time SDE, Java Backend, or Full-Stack roles where I can contribute to high-impact, data-driven products and grow with an exceptional engineering team.
-          </div>
+    <section id="about" className="py-24 sm:py-28 border-b border-[var(--border)]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+          <CinemaReveal className="md:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+              01 · About
+            </p>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[var(--text)]">
+              Background
+            </h2>
+          </CinemaReveal>
+
+          <CinemaReveal delay={0.08} className="md:col-span-8 space-y-8">
+            <div className="space-y-4 text-[15px] leading-[1.82] text-[var(--text-secondary)]">
+              {PROFILE.bio.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              {FOCUS_AREAS.map((area) => (
+                <Tilt3DCard key={area.title} maxTilt={7} className="rounded-xl p-5">
+                  <area.icon className="w-4 h-4 text-[var(--accent)] mb-3" />
+                  <h3 className="text-sm font-semibold text-[var(--text)] mb-1.5">
+                    {area.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[var(--muted)]">
+                    {area.desc}
+                  </p>
+                </Tilt3DCard>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 pt-1 text-xs font-medium text-[var(--text-secondary)]">
+              <a
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors"
+              >
+                GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={PROFILE.socials.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors"
+              >
+                LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={PROFILE.socials.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors"
+              >
+                LeetCode <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors"
+              >
+                Download Resume <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </CinemaReveal>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

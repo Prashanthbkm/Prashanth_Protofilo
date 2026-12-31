@@ -1,287 +1,326 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, ExternalLink, X, Layers, CheckCircle2 } from 'lucide-react';
+import { GithubIcon } from './BrandIcons';
+import { CinemaReveal, Tilt3DCard } from './MotionPrimitives';
+import { PROJECTS, PROJECT_CATEGORIES, PROFILE } from '../data/portfolio';
 
-const Projects = () => {
-  const [hoveredCard, setHoveredCard] = useState(null);
+export default function Projects({ externalProject, onClearExternalProject }) {
+  const [activeCategory, setActiveCategory] = useState('Featured');
+  const [selectedProject, setSelectedProject] = useState(null);
 
-  const projects = [
-    {
-      num: '01',
-      name: 'Data Analytics Dashboard',
-      desc: 'Production-grade MVC analytics platform processing 6.2M+ transaction records with real-time filtering, KPI metrics, interactive charts, and an AI-powered conversational chatbot.',
-      highlight: '⚡ 95% load-time reduction via SQL optimisation',
-      highlightColor: '#00d4ff',
-      tags: ['Spring Boot', 'React', 'PostgreSQL', 'Gemini AI', 'Docker'],
-      tagColors: ['', '', 'green', 'purple', ''],
-      github: 'https://github.com/Prashanthbkm/data-analytics-backend',
-      live: 'https://data-analytics-frontend-nu.vercel.app/',
-      image: 'https://images.unsplash.com/photo-1551288049-bbda38a5f452?q=80&w=1000&auto=format&fit=crop' 
-    },
-    {
-      num: '02',
-      name: 'TravelMate',
-      desc: 'Full-stack travel platform with drag-and-drop itinerary builder, Leaflet.js route visualisation, real-time weather via OpenWeatherMap, JWT auth, and an OpenAI recommendation chatbot.',
-      highlight: '🗺 Java Spring Boot + React full-stack',
-      highlightColor: '#7b5cff',
-      tags: ['React', 'Spring Boot', 'MySQL', 'OpenAI', 'Leaflet.js', 'JWT'],
-      tagColors: ['', '', 'green', 'purple', '', ''],
-      github: 'https://github.com/Prashanthbkm/travel_mate',
-      live: 'https://travel-mate-blue-sigma.vercel.app/',
-      image: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=1000&auto=format&fit=crop'
-    },
-    {
-      num: '03',
-      name: 'TaskFlow',
-      desc: 'Full-stack task management app with JWT authentication, RESTful CRUD APIs, dashboard analytics, and modular React component architecture. Global state via Context API.',
-      highlight: '🚀 Deployed on Vercel & Render (CI/CD)',
-      highlightColor: '#00ffb2',
-      tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
-      tagColors: ['', '', 'purple', 'green', ''],
-      github: 'https://github.com/Prashanthbkm/TaskFlow',
-      live: 'https://task-flow-orcin-alpha.vercel.app/',
-      image: 'https://images.unsplash.com/photo-1614332287897-cdc485fa562d?q=80&w=1000&auto=format&fit=crop'
-    },
-    {
-      num: '04',
-      name: 'Career Path Platform',
-      desc: 'Career guidance platform where users explore job roles, skill requirements, and learning resources with personalised recommendations.',
-      highlight: '📈 Personalised career recommendations',
-      highlightColor: '#34d399',
-      tags: ['React', 'Node.js', 'MongoDB', 'Express'],
-      tagColors: ['', '', 'green', ''],
-      github: 'https://github.com/Prashanthbkm/Career_Path',
-      image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop'
-    },
-    {
-      num: '05',
-      name: 'WeatherSphere',
-      desc: 'Modern weather app with real-time forecasts, city search, and dynamic UI that adapts to current weather conditions. Deployed live on Netlify.',
-      highlight: '⚡ Live demo deployed on Netlify',
-      highlightColor: '#60a5fa',
-      tags: ['React', 'JavaScript', 'Weather API', 'CSS3'],
-      tagColors: ['', '', 'purple', ''],
-      github: 'https://github.com/Prashanthbkm/WeatherSphere.jsx',
-      live: 'https://weather-sphere-app.netlify.app/',
-      image: 'https://images.unsplash.com/photo-1592210454359-9043f067919b?q=80&w=1000&auto=format&fit=crop'
-    },
-    {
-      num: '06',
-      name: 'Sarcasm Detection AI',
-      desc: 'NLP model that detects sarcasm in text using TensorFlow and a custom-trained deep learning pipeline built with Keras.',
-      highlight: '🧠 85% accuracy on test dataset',
-      highlightColor: '#f87171',
-      tags: ['Python', 'TensorFlow', 'NLP', 'Keras'],
-      tagColors: ['red', 'red', 'red', 'red'],
-      github: 'https://github.com/Prashanthbkm/SarcasmDetection',
-      image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop'
-    },
-    {
-      num: '07',
-      name: 'College Management System',
-      desc: 'Role-based management system for students, faculty, and admins — with grading, authentication, and MySQL integration using Java/Hibernate.',
-      highlight: '🔐 Multi-role authentication system',
-      highlightColor: '#00d4ff',
-      tags: ['Java', 'MySQL', 'JSP/Servlets', 'Hibernate'],
-      tagColors: ['', 'green', '', 'purple'],
-      github: 'https://github.com/Prashanthbkm/College-Management-System',
-      image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1000&auto=format&fit=crop'
+  useEffect(() => {
+    if (externalProject) {
+      setSelectedProject(externalProject);
+      onClearExternalProject?.();
     }
-  ];
+  }, [externalProject, onClearExternalProject]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', onKey);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selectedProject]);
+
+  const filtered =
+    activeCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.categories.includes(activeCategory));
 
   return (
-    <section id="projects" style={{ padding: '120px 60px', backgroundColor: '#040608' }}>
-      <div className="section-label" style={{ 
-        fontSize: '.65rem',
-        letterSpacing: '.3em',
-        textTransform: 'uppercase',
-        color: '#00d4ff',
-        marginBottom: '16px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px'
-      }}>
-        <span style={{ display: 'inline-block', width: '32px', height: '1px', background: '#00d4ff' }}></span>
-        WHAT I'VE BUILT
-      </div>
-      <h2 className="section-title" style={{ 
-        fontFamily: 'Syne, sans-serif', 
-        fontSize: 'clamp(2rem, 5vw, 3.5rem)', 
-        fontWeight: 800, 
-        letterSpacing: '-.02em',
-        lineHeight: '1.05',
-        marginBottom: '60px', 
-        color: '#e8f4ff' 
-      }}>Projects</h2>
-      
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-        gap: '24px'
-      }}>
-        {projects.map((project, idx) => (
-          <div
-            key={idx}
-            className="reveal"
-            style={{
-              background: 'rgba(13, 18, 25, 0.85)',
-              border: `1px solid ${hoveredCard === idx ? 'rgba(0,212,255,.35)' : 'rgba(100,200,255,0.1)'}`,
-              borderRadius: '12px',
-              overflow: 'hidden',
-              position: 'relative',
-              transition: 'all .4s cubic-bezier(.23,1,.32,1)',
-              transform: hoveredCard === idx ? 'translateY(-8px)' : 'none',
-              boxShadow: hoveredCard === idx ? '0 30px 80px rgba(0,0,0,.5), 0 0 40px rgba(0,212,255,0.18)' : 'none'
-            }}
-            onMouseEnter={() => setHoveredCard(idx)}
-            onMouseLeave={() => setHoveredCard(null)}
-          >
-            {/* Thumbnail */}
-            <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
-              <img 
-                src={project.image} 
-                alt={project.name}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  transition: 'transform .4s ease',
-                  transform: hoveredCard === idx ? 'scale(1.05)' : 'scale(1)'
-                }}
-              />
-              <span style={{
-                position: 'absolute', 
-                top: '12px', 
-                right: '14px',
-                fontFamily: 'Syne, sans-serif', 
-                fontSize: '.68rem', 
-                fontWeight: 700,
-                padding: '4px 10px', 
-                borderRadius: '20px',
-                background: 'linear-gradient(135deg, #00d4ff, #7b5cff)',
-                color: '#000',
-                zIndex: 2
-              }}>{project.num}</span>
-            </div>
-            
-            {/* Content */}
-            <div style={{ padding: '24px' }}>
-              <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.2rem', fontWeight: 700, marginBottom: '10px', color: '#e8f4ff' }}>{project.name}</div>
-              <p style={{ fontSize: '.85rem', lineHeight: '1.7', color: '#6b8aaa', marginBottom: '14px' }}>{project.desc}</p>
-              
-              <div style={{
-                padding: '8px 12px', 
-                borderRadius: '8px', 
-                fontSize: '.72rem',
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: '6px', 
-                marginBottom: '14px',
-                background: `rgba(0,212,255,0.05)`, 
-                color: project.highlightColor
-              }}>
-                {project.highlight}
-              </div>
+    <section id="projects" className="py-24 sm:py-28 border-b border-[var(--border)]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <CinemaReveal>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+              03 · Selected Work
+            </p>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[var(--text)]">
+              Projects
+            </h2>
+          </CinemaReveal>
 
-              {/* Tags */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-                {project.tags.map((tag, tIdx) => (
-                  <span key={tIdx} style={{
-                    fontSize: '.65rem', 
-                    padding: '4px 10px', 
-                    borderRadius: '4px',
-                    background: project.tagColors[tIdx] === 'green' ? 'rgba(0,255,178,.08)' : 
-                               project.tagColors[tIdx] === 'purple' ? 'rgba(123,92,255,.08)' : 
-                               project.tagColors[tIdx] === 'red' ? 'rgba(248,113,113,.08)' : 'rgba(0,212,255,.08)',
-                    border: `1px solid ${
-                      project.tagColors[tIdx] === 'green' ? 'rgba(0,255,178,.2)' : 
-                      project.tagColors[tIdx] === 'purple' ? 'rgba(123,92,255,.2)' : 
-                      project.tagColors[tIdx] === 'red' ? 'rgba(248,113,113,.2)' : 'rgba(0,212,255,.18)'
-                    }`,
-                    color: project.tagColors[tIdx] === 'green' ? '#00ffb2' : 
-                           project.tagColors[tIdx] === 'purple' ? '#7b5cff' : 
-                           project.tagColors[tIdx] === 'red' ? '#f87171' : '#00d4ff'
-                  }}>{tag}</span>
-                ))}
-              </div>
-
-              {/* Links */}
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <a href={project.github} target="_blank" rel="noreferrer" style={{
-                  flex: 1, 
-                  textAlign: 'center', 
-                  padding: '10px', 
-                  borderRadius: '6px',
-                  fontSize: '.75rem', 
-                  textDecoration: 'none', 
-                  background: 'rgba(255,255,255,0.04)',
-                  color: '#6b8aaa', 
-                  border: '1px solid rgba(100,200,255,0.1)',
-                  transition: 'all .3s',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-                onMouseEnter={(e) => {
-                  e.target.style.borderColor = '#00d4ff';
-                  e.target.style.color = '#00d4ff';
-                }}
-                onMouseLeave={(e) => {
-                  e.target.style.borderColor = 'rgba(100,200,255,0.1)';
-                  e.target.style.color = '#6b8aaa';
-                }}>
-                  ⌨ Code
-                </a>
-                {project.live && (
-                  <a href={project.live} target="_blank" rel="noreferrer" style={{
-                    flex: 1, 
-                    textAlign: 'center', 
-                    padding: '10px', 
-                    borderRadius: '6px',
-                    fontSize: '.75rem', 
-                    textDecoration: 'none', 
-                    fontWeight: 700,
-                    background: 'linear-gradient(135deg, #00d4ff, #7b5cff)', 
-                    color: '#000',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '6px',
-                    transition: 'opacity .3s'
-                  }}
-                  onMouseEnter={(e) => e.target.style.opacity = '0.9'}
-                  onMouseLeave={(e) => e.target.style.opacity = '1'}>
-                    🔗 Live
-                  </a>
-                )}
-              </div>
-            </div>
+          <div className="flex flex-wrap gap-1 border border-[var(--border)] rounded-lg p-1 bg-[var(--surface)] backdrop-blur-md w-fit">
+            {PROJECT_CATEGORIES.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'text-[var(--text)]'
+                      : 'text-[var(--muted)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="proj-tab"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-md bg-[var(--bg)] border border-[var(--border-strong)] -z-10"
+                    />
+                  )}
+                  {cat}
+                </button>
+              );
+            })}
           </div>
-        ))}
+        </div>
+
+        {/* 3D Tilt Project Cards */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, idx) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.2), ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Tilt3DCard
+                  maxTilt={5.5}
+                  onClick={() => setSelectedProject(project)}
+                  className="group rounded-xl p-6 h-full flex flex-col justify-between cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-4 mb-2">
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <h3 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                            {project.title}
+                          </h3>
+                          <span className="font-mono text-[11px] text-[var(--muted)]">
+                            {project.year}
+                          </span>
+                        </div>
+                        <p className="text-xs font-medium text-[var(--muted)] mt-0.5">
+                          {project.subtitle}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
+                    </div>
+
+                    <p className="mt-3 text-sm leading-[1.7] text-[var(--text-secondary)]">
+                      {project.summary}
+                    </p>
+
+                    <p className="mt-3 text-xs font-mono text-[var(--accent)]">
+                      {project.impact}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {project.tags.slice(0, 5).map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2 py-0.5 rounded text-[11px] font-mono text-[var(--muted)] border border-[var(--border)] bg-[var(--bg)]/50"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                      {project.tags.length > 5 && (
+                        <span className="px-1.5 py-0.5 text-[11px] font-mono text-[var(--muted)]">
+                          +{project.tags.length - 5}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div
+                    className="mt-5 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="font-medium text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                    >
+                      Read details →
+                    </button>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-[var(--text)] transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" /> Code
+                      </a>
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors"
+                        >
+                          Live <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </Tilt3DCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        <div className="mt-10 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--muted)]">
+          <span>
+            Also maintaining Java LeetCode solutions and 25+ repositories on GitHub.
+          </span>
+          <div className="flex items-center gap-5 shrink-0">
+            <a
+              href={PROFILE.socials.dsaRepo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+            >
+              DSA Solutions <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+            >
+              All Repositories <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
       </div>
-      
-      <div style={{ textAlign: 'center', marginTop: '48px' }}>
-        <a href="https://github.com/Prashanthbkm" target="_blank" rel="noreferrer" className="btn-primary" style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '10px',
-          background: 'linear-gradient(135deg, #00d4ff, #7b5cff)',
-          color: '#000',
-          fontFamily: 'Syne, sans-serif',
-          fontWeight: 700,
-          fontSize: '.78rem',
-          letterSpacing: '.1em',
-          textTransform: 'uppercase',
-          textDecoration: 'none',
-          padding: '14px 30px',
-          borderRadius: '4px',
-          transition: 'transform .2s, box-shadow .3s',
-          boxShadow: '0 0 30px rgba(0,212,255,.3)'
-        }}>
-          ⌨ View All Repositories on GitHub
-        </a>
-      </div>
+
+      {/* Case Study Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-[150] bg-black/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.96, rotateX: 6 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+              exit={{ opacity: 0, y: 10, scale: 0.97 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 1100 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-strong)] shadow-2xl"
+            >
+              <div className="p-5 sm:p-6 border-b border-[var(--border)] flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs text-[var(--accent)] mb-1">
+                    {selectedProject.subtitle} · {selectedProject.year}
+                  </p>
+                  <h3 className="text-2xl font-bold tracking-[-0.02em] text-[var(--text)]">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {selectedProject.summary}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close"
+                  className="p-2 rounded-lg text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-5 sm:p-6 space-y-5">
+                {selectedProject.architecture && (
+                  <div className="rounded-lg p-4 bg-[var(--bg)] border border-[var(--border)]">
+                    <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] mb-1.5">
+                      <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      Architecture
+                    </p>
+                    <p className="font-mono text-xs text-[var(--text)] leading-relaxed">
+                      {selectedProject.architecture}
+                    </p>
+                  </div>
+                )}
+
+                <div>
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)] mb-3">
+                    Key Implementation Details
+                  </h4>
+                  <ul className="space-y-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {selectedProject.details.map((item, i) => (
+                      <li key={i} className="flex gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 text-[var(--accent)] shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)] mb-2.5">
+                    Technologies
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-md text-xs font-mono border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[var(--border)] flex flex-wrap gap-3">
+                  {selectedProject.live && (
+                    <a
+                      href={selectedProject.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--text)] text-[var(--bg)] hover:opacity-90 transition-opacity"
+                    >
+                      <ExternalLink className="w-4 h-4" /> Live Demo
+                    </a>
+                  )}
+                  <a
+                    href={projectGithub(selectedProject)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border-strong)] text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors"
+                  >
+                    <GithubIcon className="w-4 h-4" /> Source Code
+                  </a>
+                  {selectedProject.secondaryGithub && (
+                    <a
+                      href={selectedProject.secondaryGithub}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border-strong)] text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4" /> Frontend Repo
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
-};
+}
 
-export default Projects;
+function projectGithub(p) {
+  return p.github;
+}
